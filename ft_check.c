@@ -16,7 +16,8 @@ int		ft_check(char id,va_list args)
 	else if (id == 'p')
 	{
 		write(1, "0x", 2);
-		i = ft_printlhex(va_arg(args,long));
+		ft_printlhex(va_arg(args,long));
+		i = 14;
 	}
     else if (id == 'x')
         i = ft_printlhex(va_arg(args,long));

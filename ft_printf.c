@@ -19,8 +19,8 @@ int		ft_printf(const char *format, ...)
 			i++;
 		}
 		else
-			ft_printchar(format[i]);
+			j = j + ft_printchar(format[i]);
 		i++;
 	}
-	return (i);
+	return (j);
 }
