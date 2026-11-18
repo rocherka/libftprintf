@@ -1,4 +1,4 @@
-#include "libftprintf.h"
+#include "ft_printf.h"
 
 int		ft_printf(const char *format, ...)
 {
@@ -13,13 +13,12 @@ int		ft_printf(const char *format, ...)
 	{
 		if (format[i] == '%')
 		{
-			j = j + ft_check(format[i + 1], args);
-			if (j < 0)
-				return (j);
-			i++;
+			j += ft_check(format[++i], args);
+			// if (j < 0)
+			// 	return (j);
 		}
 		else
-			j = j + ft_printchar(format[i]);
+			j += ft_printchar(format[i]);
 		i++;
 	}
 	return (j);
