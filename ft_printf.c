@@ -1,39 +1,51 @@
+/* ************************************************************************** */
+/*                                                                            */
+/*                                                        :::      ::::::::   */
+/*   ft_printf.c                                        :+:      :+:    :+:   */
+/*                                                    +:+ +:+         +:+     */
+/*   By: rocherka <rocherka@student.1337.ma>        +#+  +:+       +#+        */
+/*                                                +#+#+#+#+#+   +#+           */
+/*   Created: 2026/11/22 13:48:41 by rocherka          #+#    #+#             */
+/*   Updated: 2026/11/22 19:47:24 by rocherka         ###   ########.fr       */
+/*                                                                            */
+/* ************************************************************************** */
+
 #include "ft_printf.h"
 
-int		ft_get_count(int count, char c)
+static int	ft_handle_format(char c, va_list arg)
 {
-	if (count == -1)
-		return (-1);
-	else if (count == 0)
+	int	rv;
+
+	rv = ft_form_spec(c, arg);
+	if (rv == -2)
 	{
-		write (1, "%", 1);
-		write (1, &c, 1);
+		if (ft_printchar('%') == -1 || ft_printchar(c) == -1)
+			return (-1);
 		return (2);
 	}
+	return (rv);
 }
 
-int		ft_printf(const char *format, ...)
+int	ft_printf(const char *format, ...)
 {
-	va_list args;
-	int i;
-	int fcount;
-	int count;
+	int			rv;
+	int			len;
+	va_list		arg;
 
-	fcount = 0;
-	va_start(args,format);
-	i = 0;
-	while (format[i])
+	rv = 0;
+	len = 0;
+	va_start(arg, format);
+	while (*format)
 	{
-		count = 0;
-		if (format[i] == '%')
-		{
-			count = ft_check(format[++i], args);
-		}
+		if (*format == '%')
+			rv = ft_handle_format(*(++format), arg);
 		else
-			count = ft_printchar(format[i]);
-		fcount += ft_get_count(count,format[i]);
-		
-		i++;
+			rv = ft_printchar(*format);
+		if (rv < 0)
+			return (-1);
+		len += rv;
+		format++;
 	}
-	return (fcount);
+	va_end(arg);
+	return (len);
 }
