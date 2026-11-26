@@ -6,15 +6,15 @@
 /*   By: rocherka <rocherka@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/22 13:48:45 by rocherka          #+#    #+#             */
-/*   Updated: 2026/11/22 16:19:42 by rocherka         ###   ########.fr       */
+/*   Updated: 2026/11/26 18:38:27 by rocherka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #ifndef FT_PRINTF_H
-#define FT_PRINTF_H
+# define FT_PRINTF_H
 
-#include <unistd.h>
-#include <stdarg.h>
+# include <unistd.h>
+# include <stdarg.h>
 
 int	ft_printf(const char *format, ...);
 

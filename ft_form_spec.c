@@ -6,7 +6,7 @@
 /*   By: rocherka <rocherka@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/22 13:48:03 by rocherka          #+#    #+#             */
-/*   Updated: 2026/11/22 16:18:18 by rocherka         ###   ########.fr       */
+/*   Updated: 2026/11/26 17:40:32 by rocherka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -28,5 +28,5 @@ int	ft_form_spec(char id, va_list arg)
 		return (ft_printnbrhex(va_arg(arg, unsigned int), id));
 	else if (id == '%')
 		return (ft_printchar('%'));
-	return (-2);
+	return (-1);
 }

@@ -6,7 +6,7 @@
 /*   By: rocherka <rocherka@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/22 13:48:50 by rocherka          #+#    #+#             */
-/*   Updated: 2026/11/22 13:48:51 by rocherka         ###   ########.fr       */
+/*   Updated: 2026/11/26 18:19:49 by rocherka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -17,7 +17,6 @@ int	ft_printnbr(long nbr)
 	int		rv;
 	int		len;
 
-	rv = 0;
 	len = 0;
 	if (nbr < 0)
 	{
