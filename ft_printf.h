@@ -6,7 +6,7 @@
 /*   By: rocherka <rocherka@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/22 13:48:45 by rocherka          #+#    #+#             */
-/*   Updated: 2026/11/26 18:38:27 by rocherka         ###   ########.fr       */
+/*   Updated: 2026/11/26 22:53:41 by rocherka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -18,7 +18,7 @@
 
 int	ft_printf(const char *format, ...);
 
-int	ft_form_spec(char id, va_list arg);
+int	ft_form_spec(char id, va_list *arg);
 
 int	ft_printchar(char c);
 int	ft_printstr(char *s);

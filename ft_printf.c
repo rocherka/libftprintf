@@ -6,13 +6,13 @@
 /*   By: rocherka <rocherka@student.1337.ma>        +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/11/22 13:48:41 by rocherka          #+#    #+#             */
-/*   Updated: 2026/11/26 18:37:19 by rocherka         ###   ########.fr       */
+/*   Updated: 2026/11/27 08:36:43 by rocherka         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
 #include "ft_printf.h"
 
-static int	ft_check(va_list arg, const char *format)
+static int	ft_check(va_list *arg, const char *format)
 {
 	int			rv;
 	int			len;
@@ -26,14 +26,10 @@ static int	ft_check(va_list arg, const char *format)
 		else
 			rv = ft_printchar(*format);
 		if (rv == -1)
-		{
-			va_end(arg);
 			return (-1);
-		}
 		len += rv;
 		format++;
 	}
-	va_end(arg);
 	return (len);
 }
 
@@ -46,8 +42,10 @@ int	ft_printf(const char *format, ...)
 	va_start(arg, format);
 	if (format)
 	{
-		rv = ft_check(arg, format);
+		rv = ft_check(&arg, format);
+		va_end(arg);
 		return (rv);
 	}
+	va_end(arg);
 	return (-1);
 }
